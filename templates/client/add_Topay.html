@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+          <div class="col-sm-6">
+          </div>
+        </div>
+        <!--end::Row-->
+      </div>
+      <!--end::Container-->
+    </div>
+    <div class="app-content">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Row-->
+        <form class="row g-3 needs-validation" method="POST" action="{%url 'topay'%}">
+          {% csrf_token %}
+            <div class="col-md-2">
+              <label for="validationCustom01" class="form-label">Bill No</label>
+              {{form.bill_number}}
+              <div class="valid-feedback">
+                Looks good!
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <label for="validationCustom02" class="form-label">Sender_Name</label>
+              {{form.sender_name}}
+              <div class="valid-feedback">
+                Looks good!
+              </div>
+            </div>
+
+           
+            
+
+            <div class="col-md-4">
+              <label for="validationCustomUsername" class="form-label">Reciver_Name</label>
+              <div class="input-group has-validation">
+                
+                {{form.reciever_name}}
+                <div class="invalid-feedback">
+                  Please choose a username.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label for="validationCustom03" class="form-label">Particular</label>
+              {{form.particular}}
+              <div class="invalid-feedback">
+                Please provide a valid city.
+              </div>
+            </div>
+            <div class="col-md-1">
+              <label for="validationCustom03" class="form-label">Quantity</label>
+              {{form.qty}}
+              <div class="invalid-feedback">
+                Please provide a valid city.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label for="validationCustom04" class="form-label">Amount</label>
+              {{form.amount}}
+                
+              </select>
+              <div class="invalid-feedback">
+                Please select a valid state.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label for="validationCustom05" class="form-label">Vat Amount</label>
+             {{form.VAT_amount}}
+              <div class="invalid-feedback">
+                Please provide a valid zip.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label for="validationCustom05" class="form-label">Recived Amount</label>
+              {{form.recieve_amount}}
+              <div class="invalid-feedback">
+                Please provide a valid zip.
+              </div>
+            </div>
+              <div class="col-md-4">
+            <div class="input-group has-validation mt-4">
+            <label class="input-group-text" for="inputGroupSelect01">Payment type</label>
+                {{form.status}}
+              </div>
+            </div>
+            
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                <label class="form-check-label" for="invalidCheck">
+                  Agree to terms and conditions
+                </label>
+                <div class="invalid-feedback">
+                  You must agree before submitting.
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary" type="submit">Entry</button>
+            </div>
+          </form> 
+          
+        
+        
+
+        </div>
+        </div>
+        </main>
+
+{% endblock %}

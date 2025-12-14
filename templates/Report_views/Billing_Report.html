@@ -1,0 +1,59 @@
+{% extends 'base.html'%}
+{% block body %}
+
+
+<div class="container">
+        <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Bill No:</th>
+      <th scope="col">Sender Name</th>
+      <th scope="col">Reciever Name</th>
+      <th scope="col">Particular</th>
+      <th scope="col">Quntity</th>
+      <th scope="col">Bill Amount</th>
+      <th scope="col">VAT Amount</th>
+      <th scope='col'>Pay Status</th>
+      <th scope="col">Recieve Amount</th>
+      <th scope="col">Update</th>
+      <th scope="col">Delete</th>
+      
+      
+
+
+    </tr>
+  </thead>
+
+  {% comment %} this is topay data {% endcomment %}
+  <tbody>
+    {% for itrate_file in info_data%}
+    <tr>
+      <th scope="row">{{itrate_file.bill_number}}</th>
+      <td>{{itrate_file.sender_name}}</td>
+      <td>{{itrate_file.reciever_name}}</td>
+      <td>{{itrate_file.particular}}</td>
+      <td>{{itrate_file.qty}}</td>
+      <td>{{itrate_file.amount}}</td>
+      <td>{{itrate_file.VAT_amount}}</td>
+      <td>{{itrate_file.status}}</td>
+      <td>Rs. {{itrate_file.recieve_amount}}</td>
+      <td>
+        <a class="display-7 text-align-center" href={%url 'update_bill' id=itrate_file.id%}>
+          <i class="bi bi-pencil-square"></i>
+        </a>
+      </td>
+
+      <td>
+        <a class="display-7 text-align-center" href={%url 'Delete_data' id=itrate_file.id%}>
+          <i class="bi bi-trash3"></i>
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+    
+  </tbody>
+ 
+</table>
+    </div>
+
+    {%endblock%}
